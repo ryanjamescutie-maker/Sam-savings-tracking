@@ -1,329 +1,508 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08111f">
 <title>Sam's Savings Tracker</title>
 <style>
-:root{
-  --bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263b56;
-  --text:#eef5ff;--muted:#9bb0c9;--cyan:#55d7e8;--blue:#4f8cff;
-  --green:#75e0ad;--red:#ff8795;--shadow:0 18px 50px #0005;
+:root {
+  --bg:#10141d;
+  --card:#1b2230;
+  --text:#f2f4f8;
+  --muted:#9ca8b9;
+  --green:#73d69b;
+  --border:#30394a;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;color:var(--text);
-  background:
-    radial-gradient(ellipse at 15% 0%,#16345a 0,transparent 36%),
-    radial-gradient(ellipse at 100% 15%,#12394a 0,transparent 30%),var(--bg);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding:28px 16px 54px;
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:20px 14px 40px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-main{width:min(100%,980px);margin:auto}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:8px 0 25px}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-h1{font-size:clamp(29px,5vw,43px);line-height:1.05;margin:8px 0 9px;letter-spacing:-.04em}
-.subtitle{margin:0;color:var(--muted);font-size:14px}
-.header-pill{border:1px solid #35607b;background:#102a3a;color:#b9f4fa;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:750;white-space:nowrap}
-.panel{
-  background:linear-gradient(145deg,#14243aee,#0e1a2cee);
-  border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:var(--shadow);
+main { max-width:760px; margin:auto; }
+h1 { font-size:27px; margin-bottom:5px; }
+h2 { font-size:19px; margin-top:0; }
+p { color:var(--muted); }
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  margin:15px 0;
 }
-.goal-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
-h2{font-size:20px;letter-spacing:-.02em;margin:0}
-.goal-tag{font-size:10px;letter-spacing:.13em;font-weight:850;color:#a8c4df;border:1px solid #36516d;border-radius:999px;padding:7px 10px}
-.amount{font-size:clamp(31px,6vw,42px);font-weight:850;letter-spacing:-.045em;margin:8px 0 2px}
-.muted{color:var(--muted)}
-.small{font-size:12px;color:var(--muted)}
-.progress-track{height:12px;background:#263b56;border-radius:99px;overflow:hidden;margin:17px 0 9px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));border-radius:99px;transition:width .35s ease}
-.progress-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
-.stat{background:#0b1728;border:1px solid #243b56;border-radius:14px;padding:13px}
-.stat span{display:block;color:var(--muted);font-size:11px}
-.stat strong{display:block;font-size:19px;margin-top:5px}
-.estimate{margin-top:12px;padding:15px;border-radius:15px;background:linear-gradient(110deg,#16314a,#10263a);border:1px solid #2d5870}
-.estimate strong{display:block;font-size:20px;margin:6px 0}
-.section-label{font-size:11px;color:var(--cyan);font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 8px}
-.product{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #263b56}
-.product:last-child{border-bottom:0}
-.product-name{font-weight:650;font-size:14px}
-.product a{color:inherit;text-decoration:none}
-.product a:hover{color:var(--cyan);text-decoration:underline}
-.product-price{font-weight:800;white-space:nowrap;font-size:14px}
-.product-note{font-size:11px;color:var(--muted);margin-top:4px}
-.history-empty{font-size:13px;color:var(--muted);padding:8px 0}
-.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #263b56}
-.history-item:last-child{border-bottom:0}
-.history-item strong{font-size:14px}
-.history-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-button,input,select{font:inherit}
-input,select{width:100%;background:#091525;border:1px solid #304967;color:var(--text);border-radius:12px;padding:13px;margin:6px 0 13px;outline:none}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d7e822}
-label{display:block;font-size:12px;color:#b8c9dc;font-weight:700}
-button{border:0;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer}
-.primary{width:100%;color:#061522;background:linear-gradient(100deg,var(--cyan),var(--green));}
-.primary:hover{filter:brightness(1.06)}
-.remove{background:#422633;color:#ffb1ba;padding:8px 11px;font-size:11px;white-space:nowrap}
-.remove:hover{background:#5a2b3b}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
-.form-grid .wide{grid-column:1/-1}
-.result{background:#0b1728;border:1px solid #304967;border-radius:14px;padding:12px;margin-top:12px}
-.combined-total{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:9px 0}
-footer{text-align:center;color:#748ba6;font-size:11px;margin:25px 0 0}
-@media(max-width:580px){
- body{padding:20px 12px 40px}.panel{padding:17px;border-radius:18px}
- header{align-items:flex-start}.header-pill{font-size:10px;padding:8px}
- .form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}
- .product{align-items:flex-start}.product-price{padding-top:1px}
+.goal { margin-bottom:20px; }
+.goal-total { font-size:32px; font-weight:bold; margin:12px 0; }
+.progress {
+  background:#30394a;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:14px 0;
+}
+.bar {
+  height:100%;
+  width:0;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .3s;
+}
+.small { color:var(--muted); font-size:13px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat {
+  background:#252e3e;
+  padding:13px;
+  border-radius:12px;
+}
+.stat strong {
+  display:block;
+  font-size:19px;
+  margin-top:7px;
+}
+input,select,button {
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#111824;
+  color:var(--text);
+  font-size:15px;
+  margin:6px 0;
+}
+button {
+  background:var(--green);
+  color:#102018;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+}
+.item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.item:last-child { border-bottom:none; }
+.item small {
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+}
+.price { font-weight:bold; white-space:nowrap; }
+.remove {
+  width:auto;
+  padding:8px 11px;
+  background:#493039;
+  color:#ffaaaa;
+  font-size:12px;
+}
+.date-label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:15px;
+}
+.estimate {
+  background:#252e3e;
+  padding:14px;
+  border-radius:10px;
+  margin-top:8px;
+  line-height:1.6;
+}
+.estimate strong {
+  color:var(--green);
+  font-size:18px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:25px;
+}
+@media(max-width:400px) {
+  .goal-total { font-size:28px; }
+  .card { padding:14px; }
 }
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div>
-    <div class="eyebrow">Personal savings dashboard</div>
-    <h1>Sam's Savings Tracker</h1>
-    <p class="subtitle">Two goals. One mission. All the maths done for you.</p>
-  </div>
-  <div class="header-pill">✦ SAVINGS HQ</div>
-</header>
+  <h1>Sam's Savings Tracker</h1>
+  <p>Two goals. Two savings plans. Automatically calculated finish dates.</p>
 
-<section class="panel">
-  <div class="goal-head"><h2>Xbox + GTA VI</h2><span class="goal-tag">GOAL 01</span></div>
-  <div class="small">TOTAL SAVED</div>
-  <div class="amount" id="xboxTotal">£0.00</div>
-  <div class="progress-track"><div class="progress-fill" id="xboxBar"></div></div>
-  <div class="progress-label"><span id="xboxPercent">0% saved</span><span id="xboxRemaining">£0.00 left</span></div>
-  <div class="stats">
-    <div class="stat"><span>Saved so far</span><strong id="xboxSaved">£0.00</strong></div>
-    <div class="stat"><span>Goal target</span><strong id="xboxTarget">£646.99</strong></div>
-  </div>
-  <div class="estimate"><div class="small">ESTIMATED COMPLETION</div><strong id="xboxEstimate">Not enough history yet</strong><div class="small" id="xboxRate">Add deposits on different dates to calculate your saving speed.</div></div>
-  <div class="section-label">What's included</div>
-  <div id="xboxProducts"></div>
-  <div class="section-label">Deposit history</div>
-  <div id="xboxHistory"></div>
-</section>
+  <section class="card goal">
+    <h2>Xbox + GTA VI</h2>
+    <div class="small">GOAL 1</div>
+    <div class="goal-total" id="xboxTotal">£55.35</div>
+    <div class="small" id="xboxPercent">8.6% saved</div>
+    <div class="progress"><div class="bar" id="xboxBar"></div></div>
+    <div class="small" id="xboxRemaining">£591.64 left</div>
 
-<section class="panel">
-  <div class="goal-head"><h2>PlayStation + Flight Sim Setup</h2><span class="goal-tag">GOAL 02</span></div>
-  <div class="small">TOTAL SAVED</div>
-  <div class="amount" id="psTotal">£0.00</div>
-  <div class="progress-track"><div class="progress-fill" id="psBar"></div></div>
-  <div class="progress-label"><span id="psPercent">0% saved</span><span id="psRemaining">£0.00 left</span></div>
-  <div class="stats">
-    <div class="stat"><span>Saved so far</span><strong id="psSaved">£0.00</strong></div>
-    <div class="stat"><span>Goal target</span><strong id="psTarget">£1,144.94</strong></div>
-  </div>
-  <div class="estimate"><div class="small">ESTIMATED COMPLETION</div><strong id="psEstimate">Not enough history yet</strong><div class="small" id="psRate">Add deposits on different dates to calculate your saving speed.</div></div>
-  <div class="section-label">What's included</div>
-  <div id="psProducts"></div>
-  <div class="section-label">Deposit history</div>
-  <div id="psHistory"></div>
-</section>
-
-<section class="panel">
-  <div class="goal-head"><h2>Add a deposit</h2><span class="goal-tag">ADD FUNDS</span></div>
-  <form id="depositForm">
-    <div class="form-grid">
-      <div class="wide"><label for="goalSelect">Choose your goal</label>
-        <select id="goalSelect"><option value="xbox">Xbox + GTA VI</option><option value="ps">PlayStation + Flight Sim Setup</option></select></div>
-      <div><label for="amount">Amount (£)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 20.00" required></div>
-      <div><label for="category">Money source</label><select id="category"><option>Allowance</option><option>Other</option><option>BFF contribution</option></select></div>
-      <div class="wide"><label for="note">Note (optional)</label><input id="note" type="text" maxlength="50" placeholder="What was this deposit for?"></div>
-      <div class="wide"><button class="primary" type="submit">＋ Add deposit</button></div>
+    <div class="stats">
+      <div class="stat">
+        <span class="small">Saved</span>
+        <strong id="xboxSaved">£55.35</strong>
+      </div>
+      <div class="stat">
+        <span class="small">Target</span>
+        <strong>£646.99</strong>
+      </div>
     </div>
-  </form>
-</section>
 
-<section class="panel">
-  <div class="goal-head"><h2>Remove a specific deposit</h2><span class="goal-tag">MANAGE</span></div>
-  <p class="small">Find a transaction using its amount, category and savings goal.</p>
-  <form id="removeForm">
-    <div class="form-grid">
-      <div><label for="removeGoal">Which goal?</label><select id="removeGoal"><option value="xbox">Xbox + GTA VI</option><option value="ps">PlayStation + Flight Sim Setup</option></select></div>
-      <div><label for="removeAmount">Exact amount (£)</label><input id="removeAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 20.00" required></div>
-      <div class="wide"><label for="removeCategory">Category</label><select id="removeCategory"><option>Allowance</option><option>Other</option><option>BFF contribution</option></select></div>
-      <div class="wide"><button class="primary" type="submit">Find matching deposit</button></div>
+    <label class="date-label" for="xboxWeekly">
+      How much will you save per week?
+    </label>
+    <input type="number" id="xboxWeekly" min="0" step="0.01"
+      placeholder="e.g. 25.00">
+
+    <div class="estimate" id="xboxEstimate">
+      Enter your weekly savings to calculate your finish date.
     </div>
-  </form>
-  <div id="removeResults"></div>
-</section>
 
-<section class="panel">
-  <div class="goal-head"><h2>Combined savings</h2><span class="goal-tag">ALL GOALS</span></div>
-  <div class="small">TOTAL ACROSS BOTH GOALS</div>
-  <div class="combined-total" id="combinedTotal">£0.00</div>
-  <div class="progress-track"><div class="progress-fill" id="combinedBar"></div></div>
-  <div class="progress-label"><span id="combinedPercent">0% of both goals</span><span id="combinedRemaining">£0.00 left overall</span></div>
-</section>
-<footer>Your savings are saved in this browser on this device.</footer>
+    <h2 style="margin-top:22px">What's included?</h2>
+    <div id="xboxProducts"></div>
+
+    <h2 style="margin-top:22px">Xbox deposit history</h2>
+    <div id="xboxHistory"></div>
+  </section>
+
+  <section class="card goal">
+    <h2>PlayStation setup</h2>
+    <div class="small">GOAL 2</div>
+    <div class="goal-total" id="psTotal">£0.00</div>
+    <div class="small" id="psPercent">0.0% saved</div>
+    <div class="progress"><div class="bar" id="psBar"></div></div>
+    <div class="small" id="psRemaining">£937.96 left</div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="small">Saved</span>
+        <strong id="psSaved">£0.00</strong>
+      </div>
+      <div class="stat">
+        <span class="small">Target</span>
+        <strong>£937.96</strong>
+      </div>
+    </div>
+
+    <label class="date-label" for="psWeekly">
+      How much will you save per week?
+    </label>
+    <input type="number" id="psWeekly" min="0" step="0.01"
+      placeholder="e.g. 25.00">
+
+    <div class="estimate" id="psEstimate">
+      Enter your weekly savings to calculate your finish date.
+    </div>
+
+    <h2 style="margin-top:22px">What's included?</h2>
+    <div id="psProducts"></div>
+
+    <h2 style="margin-top:22px">PlayStation deposit history</h2>
+    <div id="psHistory"></div>
+  </section>
+
+  <section class="card">
+    <h2>Add a deposit</h2>
+    <form id="depositForm">
+      <label class="small" for="goalSelect">Which goal?</label>
+      <select id="goalSelect">
+        <option value="xbox">Xbox + GTA VI</option>
+        <option value="ps">PlayStation setup</option>
+      </select>
+
+      <label class="small" for="amount">Amount (£)</label>
+      <input id="amount" type="number" min="0.01" step="0.01"
+        placeholder="e.g. 25.00" required>
+
+      <label class="small" for="category">Where did the money come from?</label>
+      <select id="category">
+        <option>Allowance</option>
+        <option>Other</option>
+        <option>BFF contribution</option>
+      </select>
+
+      <input id="note" type="text" maxlength="50"
+        placeholder="Note (optional)">
+      <button type="submit">Add deposit</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Combined savings</h2>
+    <div class="goal-total" id="combinedTotal">£55.35</div>
+    <div class="small" id="combinedPercent">3.5% of both goals</div>
+    <div class="progress"><div class="bar" id="combinedBar"></div></div>
+    <div class="small" id="combinedRemaining">£1,529.60 left overall</div>
+  </section>
+
+  <footer>
+    Sam's Savings Tracker · Your savings are saved on this device
+  </footer>
 </main>
 
 <script>
 const KEY = "sam-two-goal-savings-v1";
 const OLD_KEY = "sam-combined-savings-tracker-v1";
 
+const targets = {
+  xbox: 646.99,
+  ps: 937.96
+};
+
 const products = {
   xbox: [
-    {name:"Xbox Series X",price:557.00},
-    {name:"GTA VI",price:89.99}
+    ["Xbox Series X", 557.00],
+    ["GTA VI", 89.99]
   ],
   ps: [
-    {name:"PS5 Digital Edition",price:519.99},
-    {name:"PlayStation VR2 headset",price:309.99},
-    {name:"Microsoft Flight Simulator 2024",price:69.99},
-    {name:"3-way HDMI switch",price:37.99},
-    {name:"Thrustmaster TFRP T.Flight Rudder Pedals",price:99.99,url:"https://amzn.eu/d/0bCOVzj8",note:"Amazon · PS5, Xbox and PC"},
-    {name:"Thrustmaster Special Edition T.Flight HOTAS 5",price:106.99,url:"https://www.tradeinn.com/techinn/en/thrustmaster-special-edition-t-flight-hotas-5-microsoft-flight-simulator-joystick-ps5-ps4-pc/143065530/p",note:"Techinn · PS5 / PS4 / PC"}
+    ["PS5 Digital Edition", 519.99],
+    ["PlayStation VR2", 309.99],
+    ["Microsoft Flight Simulator 2024", 69.99],
+    ["3-way HDMI switch", 37.99]
   ]
 };
-const targets = {
-  xbox: products.xbox.reduce((sum,p)=>sum+p.price,0),
-  ps: products.ps.reduce((sum,p)=>sum+p.price,0)
-};
 
-function freshData(){
+function freshData() {
   return {
-    xbox:{deposits:[{id:1,amount:55.35,category:"Other",note:"Existing savings",date:new Date().toISOString()}]},
-    ps:{deposits:[]}
+    xbox: {
+      deposits: [{
+        id: 1,
+        amount: 55.35,
+        category: "Other",
+        note: "Existing savings",
+        date: new Date().toISOString()
+      }],
+      weekly: ""
+    },
+    ps: {
+      deposits: [],
+      weekly: ""
+    }
   };
 }
-function loadData(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(KEY));
-    if(saved && saved.xbox && saved.ps &&
-       Array.isArray(saved.xbox.deposits) && Array.isArray(saved.ps.deposits)) return saved;
-  }catch(e){}
-  try{
-    const old=JSON.parse(localStorage.getItem(OLD_KEY));
-    if(old && Array.isArray(old.deposits)) return {xbox:{deposits:old.deposits},ps:{deposits:[]}};
-  }catch(e){}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+
+    if (saved && saved.xbox && saved.ps) {
+      return saved;
+    }
+  } catch(e) {}
+
+  try {
+    const old = JSON.parse(localStorage.getItem(OLD_KEY));
+
+    if (old && Array.isArray(old.deposits)) {
+      return {
+        xbox: { deposits: old.deposits, weekly: "" },
+        ps: { deposits: [], weekly: "" }
+      };
+    }
+  } catch(e) {}
+
   return freshData();
 }
-let data=loadData();
 
-function money(value){
-  return new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(value);
-}
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function totalFor(goal){
-  return data[goal].deposits.reduce((sum,item)=>sum+Number(item.amount),0);
-}
-function estimateFor(goal){
-  const deposits=data[goal].deposits;
-  const total=totalFor(goal);
-  const remaining=targets[goal]-total;
-  if(remaining<=0) return {date:"Goal reached!",rate:"You've completed this goal."};
-  if(deposits.length<2) return {date:"Not enough history yet",rate:"Add deposits on different dates to calculate your saving speed."};
-  const dates=deposits.map(item=>new Date(item.date).getTime()).filter(Number.isFinite);
-  if(dates.length<2) return {date:"Not enough history yet",rate:"Deposit dates are needed to calculate your saving speed."};
-  const elapsedDays=(Math.max(...dates)-Math.min(...dates))/86400000;
-  if(elapsedDays<1) return {date:"Not enough history yet",rate:"Deposits need to span at least two different dates."};
-  const dailyRate=total/elapsedDays;
-  if(dailyRate<=0) return {date:"Not enough history yet",rate:"A saving rate could not be calculated."};
-  const daysLeft=Math.ceil(remaining/dailyRate);
-  const finish=new Date();
-  finish.setDate(finish.getDate()+daysLeft);
-  return {
-    date:finish.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),
-    rate:money(dailyRate)+" average saved per day · "+daysLeft+" estimated days remaining"
-  };
-}
-function renderProducts(goal){
-  return products[goal].map(product=>{
-    const name=escapeHTML(product.name);
-    const title=product.url
-      ? `<a href="${product.url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`
-      : name;
-    return `<div class="product"><div><div class="product-name">${title}</div>${product.note?`<div class="product-note">${escapeHTML(product.note)}</div>`:""}</div><div class="product-price">${money(product.price)}</div></div>`;
-  }).join("");
-}
-function renderGoal(goal){
-  const prefix=goal;
-  const total=totalFor(goal);
-  const target=targets[goal];
-  const remaining=Math.max(0,target-total);
-  const percent=Math.min(100,total/target*100);
-  document.getElementById(prefix+"Total").textContent=money(total);
-  document.getElementById(prefix+"Saved").textContent=money(total);
-  document.getElementById(prefix+"Target").textContent=money(target);
-  document.getElementById(prefix+"Percent").textContent=percent.toFixed(1)+"% saved";
-  document.getElementById(prefix+"Bar").style.width=percent+"%";
-  document.getElementById(prefix+"Remaining").textContent=remaining>0?money(remaining)+" left":"Goal reached!";
-  const estimate=estimateFor(goal);
-  document.getElementById(prefix+"Estimate").textContent=estimate.date;
-  document.getElementById(prefix+"Rate").textContent=estimate.rate;
-  document.getElementById(prefix+"Products").innerHTML=renderProducts(goal);
+let data = loadData();
 
-  const history=[...data[goal].deposits].reverse();
-  document.getElementById(prefix+"History").innerHTML=history.length?history.map(item=>`
-    <div class="history-item">
-      <div><strong>${money(Number(item.amount))}</strong>
-      <small>${escapeHTML(item.category)} · ${escapeHTML(item.note||"Deposit")} · ${new Date(item.date).toLocaleDateString("en-GB")}</small></div>
-      <button class="remove" type="button" onclick="removeById('${goal}',${Number(item.id)})">Remove</button>
-    </div>`).join(""):'<div class="history-empty">No deposits yet.</div>';
+// Keep compatibility with existing saved tracker data.
+if (data.xbox.weekly === undefined) data.xbox.weekly = "";
+if (data.ps.weekly === undefined) data.ps.weekly = "";
+
+function money(value) {
+  return new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP"
+  }).format(value);
 }
-function render(){
-  renderGoal("xbox");
-  renderGoal("ps");
-  const combined=totalFor("xbox")+totalFor("ps");
-  const target=targets.xbox+targets.ps;
-  const remaining=Math.max(0,target-combined);
-  const percent=Math.min(100,combined/target*100);
-  document.getElementById("combinedTotal").textContent=money(combined);
-  document.getElementById("combinedPercent").textContent=percent.toFixed(1)+"% of both goals";
-  document.getElementById("combinedBar").style.width=percent+"%";
-  document.getElementById("combinedRemaining").textContent=remaining>0?money(remaining)+" left overall":"Both goals reached!";
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
-function save(){
-  localStorage.setItem(KEY,JSON.stringify(data));
+
+function totalFor(goal) {
+  return data[goal].deposits.reduce(
+    (sum, item) => sum + Number(item.amount), 0
+  );
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
   render();
 }
-document.getElementById("depositForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  const amount=Number(document.getElementById("amount").value);
-  if(!Number.isFinite(amount)||amount<=0)return;
-  const goal=document.getElementById("goalSelect").value;
-  data[goal].deposits.push({
-    id:Date.now(),amount:Math.round(amount*100)/100,
-    category:document.getElementById("category").value,
-    note:document.getElementById("note").value.trim(),
-    date:new Date().toISOString()
+
+function calculateEstimate(goal) {
+  const remaining = Math.max(0, targets[goal] - totalFor(goal));
+  const weekly = Number(data[goal].weekly);
+  const estimate = document.getElementById(goal + "Estimate");
+
+  if (remaining <= 0) {
+    estimate.innerHTML = "<strong>Goal reached!</strong><br>You've hit your savings target.";
+    return;
+  }
+
+  if (!Number.isFinite(weekly) || weekly <= 0) {
+    estimate.textContent =
+      "Enter your weekly savings to calculate your finish date.";
+    return;
+  }
+
+  const weeks = Math.ceil(remaining / weekly);
+
+  // Calculate the estimated finish date from today.
+  const finishDate = new Date();
+  finishDate.setHours(12, 0, 0, 0);
+  finishDate.setDate(finishDate.getDate() + weeks * 7);
+
+  const formattedDate = finishDate.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
   });
+
+  estimate.innerHTML =
+    "<strong>Estimated finish: " + formattedDate + "</strong><br>" +
+    money(remaining) + " remaining<br>" +
+    "Approximately " + weeks +
+    (weeks === 1 ? " week" : " weeks") + " to go.";
+}
+
+function renderGoal(goal) {
+  const total = totalFor(goal);
+  const target = targets[goal];
+  const remaining = Math.max(0, target - total);
+  const percent = Math.min(100, total / target * 100);
+
+  document.getElementById(goal + "Total").textContent = money(total);
+  document.getElementById(goal + "Saved").textContent = money(total);
+
+  document.getElementById(goal + "Percent").textContent =
+    percent.toFixed(1) + "% saved";
+
+  document.getElementById(goal + "Bar").style.width = percent + "%";
+
+  document.getElementById(goal + "Remaining").textContent =
+    remaining > 0 ? money(remaining) + " left" : "Goal reached!";
+
+  document.getElementById(goal + "Products").innerHTML =
+    products[goal].map(([name, price]) => `
+      <div class="item">
+        <div>${escapeHTML(name)}</div>
+        <div class="price">${money(price)}</div>
+      </div>
+    `).join("");
+
+  const history = [...data[goal].deposits].reverse();
+
+  document.getElementById(goal + "History").innerHTML =
+    history.length ? history.map(item => `
+      <div class="item">
+        <div>
+          <strong>${money(Number(item.amount))}</strong>
+          <small>
+            ${escapeHTML(item.category)} ·
+            ${escapeHTML(item.note || "Deposit")} ·
+            ${new Date(item.date).toLocaleDateString("en-GB")}
+          </small>
+        </div>
+        <button class="remove"
+          onclick="removeDeposit('${goal}',${Number(item.id)})">
+          Remove
+        </button>
+      </div>
+    `).join("") : '<p class="small">No deposits yet.</p>';
+
+  // Keep the weekly input in sync with saved data.
+  const weeklyInput = document.getElementById(goal + "Weekly");
+
+  if (weeklyInput.value !== String(data[goal].weekly)) {
+    weeklyInput.value = data[goal].weekly;
+  }
+
+  calculateEstimate(goal);
+}
+
+function render() {
+  renderGoal("xbox");
+  renderGoal("ps");
+
+  const combined = totalFor("xbox") + totalFor("ps");
+  const target = targets.xbox + targets.ps;
+  const remaining = Math.max(0, target - combined);
+  const percent = Math.min(100, combined / target * 100);
+
+  document.getElementById("combinedTotal").textContent = money(combined);
+
+  document.getElementById("combinedPercent").textContent =
+    percent.toFixed(1) + "% of both goals";
+
+  document.getElementById("combinedBar").style.width = percent + "%";
+
+  document.getElementById("combinedRemaining").textContent =
+    remaining > 0 ? money(remaining) + " left overall" : "Both goals reached!";
+}
+
+// Manually add deposits.
+document.getElementById("depositForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!Number.isFinite(amount) || amount <= 0) return;
+
+  const goal = document.getElementById("goalSelect").value;
+
+  data[goal].deposits.push({
+    id: Date.now(),
+    amount: Math.round(amount * 100) / 100,
+    category: document.getElementById("category").value,
+    note: document.getElementById("note").value.trim(),
+    date: new Date().toISOString()
+  });
+
   this.reset();
   save();
 });
-function removeById(goal,id){
-  if(!confirm("Remove this exact deposit?"))return;
-  data[goal].deposits=data[goal].deposits.filter(item=>Number(item.id)!==Number(id));
+
+// Remove deposits.
+function removeDeposit(goal, id) {
+  if (!confirm("Remove this deposit?")) return;
+
+  data[goal].deposits = data[goal].deposits.filter(
+    item => Number(item.id) !== id
+  );
+
   save();
 }
-document.getElementById("removeForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  const goal=document.getElementById("removeGoal").value;
-  const amount=Math.round(Number(document.getElementById("removeAmount").value)*100);
-  const category=document.getElementById("removeCategory").value;
-  if(!Number.isFinite(amount)||amount<=0)return;
-  const matches=data[goal].deposits.filter(item=>
-    Math.round(Number(item.amount)*100)===amount && item.category===category
-  );
-  const results=document.getElementById("removeResults");
-  if(matches.length===0){
-    results.innerHTML='<p class="small">No matching deposit found. Check the amount, category and goal.</p>';
-    return;
-  }
-  results.innerHTML=`<div class="result"><strong>${matches.length} matching deposit${matches.length===1?"":"s"} found</strong>
-    ${matches.map(item=>`<div class="history-item"><div><strong>${money(Number(item.amount))}</strong>
-    <small>${escapeHTML(item.category)} · ${escapeHTML(item.note||"Deposit")} · ${new Date(item.date).toLocaleDateString("en-GB")}</small></div>
-    <button class="remove" type="button" onclick="removeById('${goal}',${Number(item.id)});document.getElementById('removeResults').innerHTML=''">Delete this one</button></div>`).join("")}
-  </div>`;
+
+// Weekly savings inputs.
+document.getElementById("xboxWeekly").addEventListener("input", event => {
+  data.xbox.weekly = event.target.value;
+  save();
 });
+
+document.getElementById("psWeekly").addEventListener("input", event => {
+  data.ps.weekly = event.target.value;
+  save();
+});
+
+// Initial display.
 render();
 </script>
 </body>
